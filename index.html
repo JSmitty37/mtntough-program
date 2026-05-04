@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOUNTAIN READY — Custom Bowhunt Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stone: #1a1a18;
+    --bark: #2a2520;
+    --bark-light: #332e28;
+    --moss: #4a5e38;
+    --sage: #a8c080;
+    --lichen: #d0e0b0;
+    --elk: #e0bc78;
+    --bone: #f0e8d4;
+    --snow: #faf7f0;
+    --red: #d44030;
+    --orange: #e06830;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background-color: #1a1a18;
+    color: #f0e8d4;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HERO — dark gradient, light text */
+  .hero {
+    background: linear-gradient(165deg, #2a2520 0%, #1a1a18 50%, #0d0d0b 100%);
+    border-bottom: 3px solid var(--elk);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(100,130,60,0.06) 0%, transparent 70%);
+  }
+
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--elk);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 88px);
+    line-height: 0.9;
+    color: var(--snow);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span { color: var(--elk); }
+
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--lichen);
+    letter-spacing: 1px;
+    margin-bottom: 32px;
+  }
+
+  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+
+  .stat {
+    border-left: 2px solid var(--elk);
+    padding-left: 14px;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--elk);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--lichen);
+    text-transform: uppercase;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    background-color: #1a1a18;
+  }
+
+  section {
+    padding: 48px 0;
+    background-color: #1a1a18;
+  }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #3a3830;
+  }
+
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--moss);
+    line-height: 1;
+    min-width: 48px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--snow);
+    letter-spacing: 1px;
+  }
+
+  .section-subtitle {
+    font-size: 13px;
+    color: var(--lichen);
+    letter-spacing: 1px;
+  }
+
+  /* PHASE CARDS — all explicitly dark backgrounds */
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 3px;
+    margin-bottom: 8px;
+  }
+
+  .phase-card {
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phase-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+
+  .phase-1 { background-color: #2a2520; }
+  .phase-1::before { background: var(--sage); }
+  .phase-2 { background-color: #28221a; }
+  .phase-2::before { background: var(--elk); }
+  .phase-3 { background-color: #251c14; }
+  .phase-3::before { background: var(--orange); }
+  .phase-4 { background-color: #221410; }
+  .phase-4::before { background: var(--red); }
+
+  .phase-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .phase-1 .phase-label { color: var(--sage); }
+  .phase-2 .phase-label { color: var(--elk); }
+  .phase-3 .phase-label { color: var(--orange); }
+  .phase-4 .phase-label { color: var(--red); }
+
+  .phase-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--snow);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .phase-weeks {
+    font-size: 12px;
+    color: var(--lichen);
+    margin-bottom: 12px;
+  }
+
+  .phase-desc {
+    font-size: 13px;
+    color: #c8bca0;
+    line-height: 1.5;
+  }
+
+  /* GEAR */
+  .gear-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+
+  .gear-item {
+    background-color: #2a2520;
+    border: 1px solid #3a3530;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .gear-icon { font-size: 20px; min-width: 28px; text-align: center; }
+
+  .gear-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--bone);
+    letter-spacing: 0.5px;
+  }
+
+  /* SUB TABLE */
+  .sub-table { width: 100%; border-collapse: collapse; }
+
+  .sub-table th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--elk);
+    text-align: left;
+    padding: 10px 16px;
+    background-color: #1e1c18;
+    border-bottom: 1px solid #3a3530;
+  }
+
+  .sub-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #2e2c24;
+    font-size: 14px;
+    vertical-align: top;
+    color: #d8d0b8;
+    background-color: #1a1a18;
+  }
+
+  .sub-table tr:nth-child(even) td { background-color: #1e1c18; }
+
+  .strike { color: #887860; text-decoration: line-through; }
+  .sub-val { color: var(--elk); font-weight: 600; }
+
+  /* WEEK PHASE HEADERS */
+  .week-phase-header {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    padding: 12px 20px;
+    margin: 32px 0 0;
+    color: var(--snow);
+  }
+
+  .wph-1 { background-color: #3a5028; }
+  .wph-2 { background-color: #6b5a2e; }
+  .wph-3 { background-color: #7a3a1a; }
+  .wph-4 { background-color: #6b1a14; }
+
+  /* WEEK CARDS */
+  .week-card {
+    background-color: #242020;
+    border: 1px solid #3a3530;
+    margin-bottom: 3px;
+    overflow: hidden;
+  }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+    background-color: #242020;
+  }
+
+  .week-header:hover { background-color: #2e2820; }
+
+  .week-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--elk);
+    line-height: 1;
+    min-width: 80px;
+  }
+
+  .week-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--bone);
+    letter-spacing: 0.5px;
+    flex: 1;
+  }
+
+  .week-focus {
+    font-size: 12px;
+    color: var(--sage);
+    letter-spacing: 0.5px;
+  }
+
+  .week-toggle {
+    font-size: 18px;
+    color: var(--elk);
+    transition: transform 0.2s;
+    min-width: 24px;
+    text-align: center;
+  }
+
+  .week-toggle.open { transform: rotate(45deg); }
+
+  .week-body {
+    display: none;
+    padding: 0 20px 24px;
+    border-top: 1px solid #3a3530;
+    background-color: #201e1a;
+  }
+
+  .week-body.open { display: block; }
+
+  /* DAY SECTIONS */
+  .day-block { margin-top: 24px; }
+
+  .day-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--elk);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .day-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #3a3530;
+  }
+
+  .day-type {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--sage);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .workout-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--snow);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  /* WARMUP BOX — solid dark background */
+  .warmup-box {
+    background-color: #252e1e;
+    border-left: 3px solid var(--moss);
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: var(--lichen);
+  }
+
+  .warmup-box strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sage);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* SUPERSET — solid dark background */
+  .superset {
+    background-color: #1e1c18;
+    border-left: 3px solid var(--elk);
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+
+  .superset-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--elk);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .superset ul { list-style: none; }
+
+  .superset ul li {
+    font-size: 14px;
+    color: var(--bone);
+    padding: 4px 0;
+    border-bottom: 1px solid #2e2c24;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .superset ul li:last-child { border-bottom: none; }
+
+  .ex-name { flex: 1; }
+
+  .ex-reps {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    color: var(--elk);
+    white-space: nowrap;
+    font-size: 13px;
+  }
+
+  .rest-note {
+    font-size: 12px;
+    color: var(--lichen);
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    font-style: italic;
+  }
+
+  /* CIRCUIT BLOCK — solid dark background */
+  .circuit-block {
+    background-color: #1c1a16;
+    border-left: 3px solid var(--orange);
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+
+  .circuit-block ul { list-style: none; }
+
+  .circuit-block ul li {
+    font-size: 14px;
+    color: var(--bone);
+    padding: 4px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid #2e2c24;
+  }
+
+  .circuit-block ul li:last-child { border-bottom: none; }
+
+  /* NOTE BOX — solid dark background */
+  .note-box {
+    background-color: #221e16;
+    border: 1px solid #4a4030;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--lichen);
+    line-height: 1.6;
+  }
+
+  .note-box strong {
+    color: var(--elk);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* TIPS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .tip-card {
+    background-color: #2a2520;
+    border: 1px solid #3a3530;
+    padding: 20px;
+  }
+
+  .tip-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--elk);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .tip-text {
+    font-size: 13px;
+    color: #c8bca0;
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background-color: #111110;
+    border-top: 1px solid #3a3530;
+    padding: 32px 40px;
+    text-align: center;
+    font-size: 12px;
+    color: #908878;
+    letter-spacing: 1px;
+  }
+
+  footer span { color: var(--elk); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px; }
+    .container { padding: 0 16px; }
+    .hero-stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">Custom Program · Bowhunt Prep · Home Gym</div>
+  <h1>MOUNTAIN<br><span>READY</span></h1>
+  <div class="hero-sub">Adapted from MTNTOUGH Postseason Strength · Target: September Deer & Elk</div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">16</div>
+      <div class="stat-label">Weeks</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Days/Week</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Phases</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">INT</div>
+      <div class="stat-label">Level</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- PHASE OVERVIEW -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div>
+        <div class="section-title">Program Structure</div>
+        <div class="section-subtitle">4 Phases · May → September</div>
+      </div>
+    </div>
+
+    <div class="phase-grid">
+      <div class="phase-card phase-1">
+        <div class="phase-label">Phase 1</div>
+        <div class="phase-name">Base Build</div>
+        <div class="phase-weeks">Weeks 1–4 · May</div>
+        <div class="phase-desc">Rebuild the foundation. Lower intensity, higher volume. Get the joints, tendons, and lungs ready to load hard. Don't skip this.</div>
+      </div>
+      <div class="phase-card phase-2">
+        <div class="phase-label">Phase 2</div>
+        <div class="phase-name">Strength Load</div>
+        <div class="phase-weeks">Weeks 5–8 · June</div>
+        <div class="phase-desc">Progressive barbell work at 50–75% EORM. Build functional strength — legs, posterior chain, shoulders — that transfers to steep terrain with a pack.</div>
+      </div>
+      <div class="phase-card phase-3">
+        <div class="phase-label">Phase 3</div>
+        <div class="phase-name">Hunt Conditioning</div>
+        <div class="phase-weeks">Weeks 9–13 · July–Aug</div>
+        <div class="phase-desc">Max capacity. Long bike intervals, loaded step-ups, ruck sessions. Simulate the mountain. This is where the program gets uncomfortable on purpose.</div>
+      </div>
+      <div class="phase-card phase-4">
+        <div class="phase-label">Phase 4</div>
+        <div class="phase-name">Peak & Taper</div>
+        <div class="phase-weeks">Weeks 14–16 · Late Aug–Sept</div>
+        <div class="phase-desc">Sharpen. Reduce volume by 30–40%, keep intensity. Arrive fresh, not depleted. Most hunters overtrain in the final weeks. Don't.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GEAR & SUBS -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-title">Your Equipment</div>
+        <div class="section-subtitle">What you have · How it maps</div>
+      </div>
+    </div>
+
+    <div class="gear-grid" style="margin-bottom:28px;">
+      <div class="gear-item"><div class="gear-icon">🏋️</div><div class="gear-name">Squat Rack + Olympic Barbell</div></div>
+      <div class="gear-item"><div class="gear-icon">🪑</div><div class="gear-name">Bench (Flat)</div></div>
+      <div class="gear-item"><div class="gear-icon">🔝</div><div class="gear-name">Pull-up Bar</div></div>
+      <div class="gear-item"><div class="gear-icon">🚲</div><div class="gear-name">Stationary Bike</div></div>
+      <div class="gear-item"><div class="gear-icon">🏋️</div><div class="gear-name">10lb Dumbbells</div></div>
+      <div class="gear-item"><div class="gear-icon">📦</div><div class="gear-name">Cooler (Step-ups)</div></div>
+    </div>
+
+    <table class="sub-table">
+      <thead>
+        <tr>
+          <th>MTNTOUGH Original</th>
+          <th>Your Substitution</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="strike">Ski Erg / Rower / Assault Bike</td>
+          <td class="sub-val">Stationary Bike</td>
+          <td>Use resistance levels to simulate intensity spikes. Calories = same target.</td>
+        </tr>
+        <tr>
+          <td class="strike">Kettlebell Deadlifts</td>
+          <td class="sub-val">Barbell Romanian Deadlifts</td>
+          <td>Light load, hinge focus. Keep back flat.</td>
+        </tr>
+        <tr>
+          <td class="strike">Kettlebell Swings</td>
+          <td class="sub-val">Barbell Hip Thrusts or Good Mornings</td>
+          <td>Same posterior chain drive. Use squat rack for hip thrusts.</td>
+        </tr>
+        <tr>
+          <td class="strike">Hamstring Curl Machine</td>
+          <td class="sub-val">Nordic Curls (feet hooked on rack) or SL RDLs</td>
+          <td>Nordic curls are brutally effective. Start assisted.</td>
+        </tr>
+        <tr>
+          <td class="strike">Ball Squats / Ball Slams</td>
+          <td class="sub-val">Barbell Back Squat / Barbell Power Clean</td>
+          <td>More load potential. Adjust reps accordingly.</td>
+        </tr>
+        <tr>
+          <td class="strike">Toes to Bar</td>
+          <td class="sub-val">Hanging Knee Raises (pull-up bar)</td>
+          <td>Same movement pattern, build to TTB if possible.</td>
+        </tr>
+        <tr>
+          <td class="strike">Renegade Rows (heavy DBs)</td>
+          <td class="sub-val">Renegade Rows (10lb DBs) or Bent-Over Barbell Row</td>
+          <td>10s work for the plank stability component. Use barbell for row strength.</td>
+        </tr>
+        <tr>
+          <td class="strike">Farmer Carry (heavy DBs)</td>
+          <td class="sub-val">Farmer Carry (barbell in each hand, or rucksack)</td>
+          <td>Ruck carry also counts — this directly simulates the hunt.</td>
+        </tr>
+        <tr>
+          <td class="strike">Skierg Sprints</td>
+          <td class="sub-val">Bike Sprints (max resistance)</td>
+          <td>Match calorie targets. Same anaerobic demand.</td>
+        </tr>
+        <tr>
+          <td class="strike">Step-up Box</td>
+          <td class="sub-val">Cooler (weighted step-ups)</td>
+          <td>Load with ruck or hold barbell in front rack. Your most hunt-specific movement.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- WARMUP -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div>
+        <div class="section-title">Standard Warmup</div>
+        <div class="section-subtitle">Do this before every strength session</div>
+      </div>
+    </div>
+
+    <div class="superset" style="border-color: var(--sage);">
+      <div class="superset-label">Every Strength Day — 8–10 min</div>
+      <ul>
+        <li><span class="ex-name">Bike Easy Spin</span><span class="ex-reps">3–5 min</span></li>
+        <li><span class="ex-name">High Knees</span><span class="ex-reps">30 sec</span></li>
+        <li><span class="ex-name">Butt Kicks</span><span class="ex-reps">30 sec</span></li>
+        <li><span class="ex-name">World's Greatest Stretch</span><span class="ex-reps">30 sec/side</span></li>
+        <li><span class="ex-name">Overhead Barbell Lunge (empty bar)</span><span class="ex-reps">10 reps</span></li>
+        <li><span class="ex-name">Walkout Push-ups</span><span class="ex-reps">5 reps</span></li>
+        <li><span class="ex-name">Lateral Lunge</span><span class="ex-reps">10 reps/side</span></li>
+        <li><span class="ex-name">Shoulder Dislocates (PVC or broom handle)</span><span class="ex-reps">10–15 reps</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROGRAM WEEKS -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div>
+        <div class="section-title">The Full Program</div>
+        <div class="section-subtitle">Click any week to expand</div>
+      </div>
+    </div>
+
+    <!-- PHASE 1 -->
+    <div class="week-phase-header wph-1">PHASE 1 — BASE BUILD · WEEKS 1–4</div>
+
+    <!-- WEEK 1 -->
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-num">W1</div>
+        <div>
+          <div class="week-title">Foundation — Feel It Out</div>
+          <div class="week-focus">Light load · Form focus · Re-establish baseline</div>
+        </div>
+        <div class="week-toggle">+</div>
+      </div>
+      <div class="week-body">
+        <div class="day-block">
+          <div class="day-label">DAY 1</div>
+          <div class="day-type">Strength — Lower + Push</div>
+          <div class="workout-name">Modified 22s</div>
+          <div class="warmup-box"><strong>Warmup</strong>Standard warmup above</div>
+          <div class="superset">
+            <div class="superset-label">Superset A — Descending Ladder</div>
+            <ul>
+              <li><span class="ex-name">Barbell Back Squat (light — bodyweight feel)</span><span class="ex-reps">20→2 (drop 2 each set)</span></li>
+              <li><span class="ex-name">Release Push-ups</span><span class="ex-reps">2→20 (add 2 each set)</span></li>
+            </ul>
+            <div class="rest-note">No rest between pairs. 30 sec between each complete pair.</div>
+          </div>
+          <div class="superset">
+            <div class="superset-label">Superset B — Descending Ladder</div>
+            <ul>
+              <li><span class="ex-name">Forward Lunges (barbell, back knee to ground)</span><span class="ex-reps">20→2</span></li>
+              <li><span class="ex-name">Barbell Overhead Press</span><span class="ex-reps">2→20</span></li>
+            </ul>
+          </div>
+          <div class="superset" style="border-color:var(--sage)">
+            <div class="superset-label">Core</div>
+            <ul>
+              <li><span class="ex-name">Front Plank</span><span class="ex-reps">1 min</span></li>
+              <li><span class="ex-name">L Side Plank</span><span class="ex-reps">30 sec</span></li>
+              <li><span class="ex-name">R Side Plank</span><span class="ex-reps">30 sec</span></li>
+              <li><span class="ex-name">Front Plank</span><span class="ex-reps">1 min</span></li>
+            </ul>
+            <div class="rest-note">2 rounds</div>
+          </div>
+          <div class="note-box"><strong>Bike Replacement</strong>Original calls for 0.5 mile sprints between supersets. Sub: 3 min max-effort bike sprint between each superset.</div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 2</div>
+          <div class="day-type">Conditioning — For Time</div>
+          <div class="workout-name">The Long Haul (Adapted)</div>
+          <div class="circuit-block">
+            <ul>
+              <li><span class="ex-name">Bike — max effort</span><span class="ex-reps">50 cals</span></li>
+              <li><span class="ex-name">Squat Press (barbell, light)</span><span class="ex-reps">30 reps</span></li>
+              <li><span class="ex-name">Bike — max effort</span><span class="ex-reps">50 cals</span></li>
+              <li><span class="ex-name">Burpees</span><span class="ex-reps">30 reps</span></li>
+              <li><span class="ex-name">Bike — max effort</span><span class="ex-reps">50 cals</span></li>
+              <li><span class="ex-name">DB Power Cleans (10lb)</span><span class="ex-reps">30 reps</span></li>
+              <li><span class="ex-name">Bike — max effort</span><span class="ex-reps">50 cals</span></li>
+              <li><span class="ex-name">Hanging Knee Raises (pull-up bar)</span><span class="ex-reps">30 reps</span></li>
+            </ul>
+          </div>
+          <div class="note-box"><strong>Record your time.</strong>Intermediate target: 35–40 min. This is your Week 1 benchmark.</div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 3</div>
+          <div class="day-type">Strength — Pull + Hinge</div>
+          <div class="workout-name">Modified 22s — Pull Focus</div>
+          <div class="warmup-box"><strong>Warmup</strong>Standard warmup above</div>
+          <div class="superset">
+            <div class="superset-label">Superset A — Descending Ladder</div>
+            <ul>
+              <li><span class="ex-name">Barbell Romanian Deadlift (light)</span><span class="ex-reps">20→2</span></li>
+              <li><span class="ex-name">Pull-ups (or Chin-ups)</span><span class="ex-reps">2→20</span></li>
+            </ul>
+          </div>
+          <div class="superset">
+            <div class="superset-label">Superset B — Descending Ladder</div>
+            <ul>
+              <li><span class="ex-name">Nordic Curls (feet on rack) or SL RDL</span><span class="ex-reps">20→2</span></li>
+              <li><span class="ex-name">Bent-Over Barbell Row</span><span class="ex-reps">2→20</span></li>
+            </ul>
+          </div>
+          <div class="superset" style="border-color:var(--sage)">
+            <div class="superset-label">Core — 100s</div>
+            <ul>
+              <li><span class="ex-name">Sit-ups</span><span class="ex-reps">25</span></li>
+              <li><span class="ex-name">Elbow to Knee</span><span class="ex-reps">25</span></li>
+              <li><span class="ex-name">Flutter Kicks</span><span class="ex-reps">25</span></li>
+              <li><span class="ex-name">Crunches</span><span class="ex-reps">25</span></li>
+              <li><span class="ex-name">Front Plank</span><span class="ex-reps">1 min</span></li>
+            </ul>
+          </div>
+          <div class="note-box"><strong>Bike Replacement</strong>3 min max-effort bike sprint between each superset.</div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 4</div>
+          <div class="day-type">Cardio-Strength Hybrid</div>
+          <div class="workout-name">Four Quarters (Adapted)</div>
+          <div class="note-box" style="margin-bottom:12px;"><strong>Format</strong>3 rounds per quarter. 1:1 work-to-rest ratio within rounds. Rest as long as the round took before repeating.</div>
+          <div class="superset">
+            <div class="superset-label">1st Quarter × 3 Rounds</div>
+            <ul>
+              <li><span class="ex-name">Bike Sprint</span><span class="ex-reps">15 cals</span></li>
+              <li><span class="ex-name">Cooler Step-ups (bodyweight)</span><span class="ex-reps">20 reps</span></li>
+            </ul>
+          </div>
+          <div class="superset">
+            <div class="superset-label">2nd Quarter × 3 Rounds</div>
+            <ul>
+              <li><span class="ex-name">Bike Sprint</span><span class="ex-reps">15 cals</span></li>
+              <li><span class="ex-name">Barbell Front Squat (light)</span><span class="ex-reps">10 reps</span></li>
+            </ul>
+          </div>
+          <div class="superset">
+            <div class="superset-label">3rd Quarter × 3 Rounds</div>
+            <ul>
+              <li><span class="ex-name">Bike Sprint</span><span class="ex-reps">15 cals</span></li>
+              <li><span class="ex-name">Barbell Hip Thrusts</span><span class="ex-reps">20 reps</span></li>
+            </ul>
+          </div>
+          <div class="superset">
+            <div class="superset-label">4th Quarter × 3 Rounds</div>
+            <ul>
+              <li><span class="ex-name">Bike (high resistance, 12% simulation)</span><span class="ex-reps">15 cals</span></li>
+              <li><span class="ex-name">Reverse Lunge to Press (10lb DBs)</span><span class="ex-reps">10 reps</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 5</div>
+          <div class="day-type">Aerobic Base / Ruck</div>
+          <div class="workout-name">Super M — Bike Intervals</div>
+          <div class="circuit-block">
+            <ul>
+              <li><span class="ex-name">Max effort bike sprint</span><span class="ex-reps">20 sec</span></li>
+              <li><span class="ex-name">Easy bike recovery</span><span class="ex-reps">2 min</span></li>
+            </ul>
+          </div>
+          <div class="note-box"><strong>Week 1 → 6 sets</strong>Hit the same RPM/resistance on every 20-second sprint. Note your first-sprint watt or RPM number and match it. If you have a ruck — this is a great day to substitute a 3-mile weighted hike at 30–40 lbs instead.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 2 -->
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-num">W2</div>
+        <div>
+          <div class="week-title">Load Added — Add the Bar</div>
+          <div class="week-focus">Add barbell to squat/lunge · Introduce ruck day</div>
+        </div>
+        <div class="week-toggle">+</div>
+      </div>
+      <div class="week-body">
+        <div class="day-block">
+          <div class="day-label">DAYS 1 & 3</div>
+          <div class="day-type">Strength</div>
+          <div class="workout-name">Modified 22s — With Bar</div>
+          <div class="note-box"><strong>Same as Week 1 but:</strong> All squat and lunge movements now use a barbell (45lb minimum). Overhead press add 10–15lbs over Week 1. Core progresses to 150s: 30 reps per movement instead of 25.</div>
+        </div>
+        <div class="day-block">
+          <div class="day-label">DAY 2</div>
+          <div class="day-type">Conditioning</div>
+          <div class="workout-name">The Long Haul — Beat Your Time</div>
+          <div class="note-box">Same workout as Week 1. Your only goal: finish faster. Record your time.</div>
+        </div>
+        <div class="day-block">
+          <div class="day-label">DAY 4</div>
+          <div class="day-type">Hybrid</div>
+          <div class="workout-name">Four Quarters — Same, Push Harder</div>
+          <div class="note-box">Same Four Quarters structure. Add weight to step-ups (wear a light ruck or hold a weight plate). Add 10lbs to front squat.</div>
+        </div>
+        <div class="day-block">
+          <div class="day-label">DAY 5</div>
+          <div class="day-type">Ruck / Endurance</div>
+          <div class="workout-name">First Ruck — 3 Miles</div>
+          <div class="note-box"><strong>Load:</strong> 30–40 lbs. Wear your hunt boots. Goal pace: 15 min/mile (no running). If no outdoor option: 12 sets of Super M bike intervals instead.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 3 & 4 -->
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-num">W3–4</div>
+        <div>
+          <div class="week-title">Basic Strength Introduced</div>
+          <div class="week-focus">Supersets shift to 4×10 · Strength foundation sets in</div>
+        </div>
+        <div class="week-toggle">+</div>
+      </div>
+      <div class="week-body">
+        <div class="day-block">
+          <div class="day-label">DAY 1 (W3 & W4)</div>
+          <div class="day-type">Strength — Lower + Push</div>
+          <div class="workout-name">Basic Strength A</div>
+          <div class="warmup-box"><strong>Warmup</strong>Standard warmup</div>
+          <div class="superset">
+            <div class="superset-label">Superset 1 — 4 Rounds</div>
+            <ul>
+              <li><span class="ex-name">Barbell Back Squat</span><span class="ex-reps">10 reps @ 135lb</span></li>
+              <li><span class="ex-name">Flat Bench Press</span><span class="ex-reps">10 reps @ moderate</span></li>
+            </ul>
+            <div class="rest-note">Rest 1:30 between rounds</div>
+          </div>
+          <div class="superset">
+            <div class="superset-label">Superset 2 — 4 Rounds</div>
+            <ul>
+              <li><span class="ex-name">Front Rack Walking Lunges (barbell)</span><span class="ex-reps">20 (10/leg)</span></li>
+              <li><span class="ex-name">Incline Bench Press (barbell)</span><span class="ex-reps">10 reps</span></li>
+            </ul>
+            <div class="rest-note">Rest 1:30 between rounds</div>
+          </div>
+          <div class="superset">
+            <div class="superset-label">Superset 3 — 4 Rounds (no rest)</div>
+            <ul>
+              <li><span class="ex-name">Suitcase Deadlifts (barbell)</span><span class="ex-reps">25 reps</span></li>
+              <li><span class="ex-name">Skull Crushers (barbell)</span><span class="ex-reps">10 reps</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 2 (W3 & W4)</div>
+          <div class="day-type">Conditioning — For Time</div>
+          <div class="workout-name">The Olympian (Adapted) — 6 Rounds</div>
+          <div class="circuit-block">
+            <ul>
+              <li><span class="ex-name">Bike Sprint</span><span class="ex-reps">15 cals</span></li>
+              <li><span class="ex-name">Barbell Front Squat to Push Press</span><span class="ex-reps">12 reps</span></li>
+              <li><span class="ex-name">Barbell Power Clean</span><span class="ex-reps">8 reps</span></li>
+              <li><span class="ex-name">Farmer Carry (barbell or ruck)</span><span class="ex-reps">20 yards</span></li>
+            </ul>
+          </div>
+          <div class="note-box">6 rounds for time. W4: try to beat your W3 time.</div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 3 (W3 & W4)</div>
+          <div class="day-type">Strength — Pull + Hinge</div>
+          <div class="workout-name">Basic Strength B</div>
+          <div class="superset">
+            <div class="superset-label">Superset 1 — 4 Rounds</div>
+            <ul>
+              <li><span class="ex-name">Barbell Deadlift</span><span class="ex-reps">10 reps</span></li>
+              <li><span class="ex-name">Barbell Overhead Military Press</span><span class="ex-reps">10 reps</span></li>
+            </ul>
+            <div class="rest-note">Rest 1:30</div>
+          </div>
+          <div class="superset">
+            <div class="superset-label">Superset 2 — 4 Rounds</div>
+            <ul>
+              <li><span class="ex-name">Single-Leg RDL (barbell)</span><span class="ex-reps">20 (10/leg)</span></li>
+              <li><span class="ex-name">Pull-ups</span><span class="ex-reps">10 reps</span></li>
+            </ul>
+            <div class="rest-note">Rest 1:30</div>
+          </div>
+          <div class="superset">
+            <div class="superset-label">Superset 3 — 4 Rounds</div>
+            <ul>
+              <li><span class="ex-name">Nordic Curls (or SL RDL)</span><span class="ex-reps">10 reps</span></li>
+              <li><span class="ex-name">Bent-Over Barbell Row</span><span class="ex-reps">10 reps</span></li>
+            </ul>
+            <div class="rest-note">Rest 1:30</div>
+          </div>
+          <div class="superset" style="border-color:var(--sage)">
+            <div class="superset-label">Core — 200s</div>
+            <ul>
+              <li><span class="ex-name">Sit-ups</span><span class="ex-reps">40</span></li>
+              <li><span class="ex-name">Elbow to Knee</span><span class="ex-reps">40</span></li>
+              <li><span class="ex-name">Flutter Kicks</span><span class="ex-reps">80</span></li>
+              <li><span class="ex-name">Crunches</span><span class="ex-reps">40</span></li>
+              <li><span class="ex-name">Front Plank</span><span class="ex-reps">1 min</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 4 (W3 & W4)</div>
+          <div class="day-type">Max Rounds</div>
+          <div class="workout-name">Grinder — 35 Min, Max Rounds</div>
+          <div class="circuit-block">
+            <ul>
+              <li><span class="ex-name">Bike</span><span class="ex-reps">50 cals</span></li>
+              <li><span class="ex-name">Air Squats</span><span class="ex-reps">50</span></li>
+              <li><span class="ex-name">Weighted Cooler Step-ups (add ruck)</span><span class="ex-reps">40</span></li>
+              <li><span class="ex-name">Plank Push-ups (Monkey Planks)</span><span class="ex-reps">30</span></li>
+              <li><span class="ex-name">DB Power Cleans (10lb)</span><span class="ex-reps">20</span></li>
+              <li><span class="ex-name">Chin-ups</span><span class="ex-reps">10</span></li>
+            </ul>
+          </div>
+          <div class="note-box">Record rounds completed. W4 goal: beat W3 by at least 1 full round.</div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 5</div>
+          <div class="day-type">Ruck or Intervals</div>
+          <div class="workout-name">W3: Super M (12 sets) · W4: 6-Mile Ruck or 18 sets</div>
+          <div class="note-box">W4 ruck: 40–50 lbs, hunt boots, 15 min/mile pace. This is your most direct hunt simulation. If terrain is flat, add weight. If no ruck option, 18 sets of Super M bike intervals (20 sec on / 2 min off).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="week-phase-header wph-2">PHASE 2 — STRENGTH LOAD · WEEKS 5–8</div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-num">W5–8</div>
+        <div>
+          <div class="week-title">Progressive Barbell Strength</div>
+          <div class="week-focus">EORM-based loading · 50% → 75% over 4 weeks</div>
+        </div>
+        <div class="week-toggle">+</div>
+      </div>
+      <div class="week-body">
+        <div class="note-box" style="margin:16px 0 20px;"><strong>How EORM Works</strong>Estimated One-Rep Max = your 10-rep max weight + 100lbs (lower body) or +50lbs (upper body). Use that number to calculate your weekly percentages. You'll progress from 50% in W5 to 75% in W7–8.</div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 1 (W5–8)</div>
+          <div class="day-type">Strength — Lower + Push</div>
+          <div class="workout-name">Strength A — Progressive Load</div>
+          <div class="superset">
+            <div class="superset-label">Superset 1 — 5 Rounds × 8 reps</div>
+            <ul>
+              <li><span class="ex-name">Barbell Back Squat</span><span class="ex-reps">W5: 50–70% EORM</span></li>
+              <li><span class="ex-name">Incline Bench Press (barbell)</span><span class="ex-reps">W5: 50–70% EORM</span></li>
+            </ul>
+            <div class="rest-note">Rest 2:00. Each week add 5% to each round's percentage.</div>
+          </div>
+          <div class="superset">
+            <div class="superset-label">Superset 2 — 3 Rounds</div>
+            <ul>
+              <li><span class="ex-name">Farmer Carry (barbell or ruck)</span><span class="ex-reps">80 yards</span></li>
+              <li><span class="ex-name">Lateral Lunges (barbell)</span><span class="ex-reps">20 (10/leg)</span></li>
+            </ul>
+            <div class="rest-note">Rest 1:00</div>
+          </div>
+          <div class="superset">
+            <div class="superset-label">Superset 3 — 4 Rounds (no rest)</div>
+            <ul>
+              <li><span class="ex-name">Plank Kickbacks</span><span class="ex-reps">20 (10/side)</span></li>
+              <li><span class="ex-name">Weighted Russian Twists (10lb DB)</span><span class="ex-reps">20</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 2 (W5–8)</div>
+          <div class="day-type">Conditioning — Max Rounds 25 min</div>
+          <div class="workout-name">Barbell Complex (KB Replacement)</div>
+          <div class="circuit-block">
+            <ul>
+              <li><span class="ex-name">Bike all-out sprint</span><span class="ex-reps">30 sec</span></li>
+              <li><span class="ex-name">Barbell Front Squat</span><span class="ex-reps">5 reps</span></li>
+              <li><span class="ex-name">Barbell Push Press</span><span class="ex-reps">5 reps</span></li>
+              <li><span class="ex-name">Barbell Hang Clean</span><span class="ex-reps">5 reps</span></li>
+            </ul>
+          </div>
+          <div class="note-box">Max rounds in 25 min. Same barbell for all movements — pick a weight that limits you on the push press (that's the weak link). Intermediate goal: 8–12 rounds.</div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 3 (W5–8)</div>
+          <div class="day-type">Strength — Pull + Hinge</div>
+          <div class="workout-name">Strength B — Progressive Load</div>
+          <div class="superset">
+            <div class="superset-label">Superset 1 — 5 Rounds × 8 reps</div>
+            <ul>
+              <li><span class="ex-name">Barbell Deadlift</span><span class="ex-reps">W5: 50–70% EORM</span></li>
+              <li><span class="ex-name">Pull-ups (weighted if possible)</span><span class="ex-reps">8 reps</span></li>
+            </ul>
+            <div class="rest-note">Rest 2:00</div>
+          </div>
+          <div class="superset">
+            <div class="superset-label">Superset 2 — 3 Rounds</div>
+            <ul>
+              <li><span class="ex-name">Asymmetrical Bent-Over Row (one arm on bench)</span><span class="ex-reps">20 (10/side)</span></li>
+              <li><span class="ex-name">Face Pulls or Band Pull-Aparts</span><span class="ex-reps">10</span></li>
+            </ul>
+            <div class="rest-note">Rest 1:00</div>
+          </div>
+          <div class="superset" style="border-color:var(--sage)">
+            <div class="superset-label">Core Circuit (descending)</div>
+            <ul>
+              <li><span class="ex-name">V-ups</span><span class="ex-reps">30</span></li>
+              <li><span class="ex-name">Fast Cooler Step-ups</span><span class="ex-reps">300 reps</span></li>
+              <li><span class="ex-name">Hanging Knee Raises</span><span class="ex-reps">20</span></li>
+              <li><span class="ex-name">Fast Cooler Step-ups</span><span class="ex-reps">200 reps</span></li>
+              <li><span class="ex-name">Sit-ups</span><span class="ex-reps">50</span></li>
+              <li><span class="ex-name">Fast Cooler Step-ups</span><span class="ex-reps">100 reps</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 4 (W5–8)</div>
+          <div class="day-type">Mental Toughness Conditioning</div>
+          <div class="workout-name">Mind Splitter — 30-20-10-20-30</div>
+          <div class="circuit-block">
+            <ul>
+              <li><span class="ex-name">Bike cals (each round)</span><span class="ex-reps">30→20→10→20→30</span></li>
+              <li><span class="ex-name">Reverse Lunge to Press (10lb DBs, each side)</span><span class="ex-reps">30→20→10→20→30</span></li>
+              <li><span class="ex-name">DB Power Cleans (10lb)</span><span class="ex-reps">30→20→10→20→30</span></li>
+              <li><span class="ex-name">Burpees</span><span class="ex-reps">30→20→10→20→30</span></li>
+            </ul>
+          </div>
+          <div class="note-box"><strong>DO NOT QUIT.</strong> Intermediate target: 35–40 min. This is a mental toughness drill as much as a fitness drill. The mountain won't stop when you're tired.</div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 5 (W5–8)</div>
+          <div class="day-type">Ruck / Endurance</div>
+          <div class="workout-name">W5: Super M 18 sets · W6–7: 6-mile Ruck · W8: 8-mile Ruck</div>
+          <div class="note-box">Ruck load: 40–50 lbs. Hunt boots every time. 15 min/mile pace. No running. This is the most sport-specific thing in this program — don't skip it.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="week-phase-header wph-3">PHASE 3 — HUNT CONDITIONING · WEEKS 9–13</div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-num">W9–13</div>
+        <div>
+          <div class="week-title">Peak Volume — Simulate the Mountain</div>
+          <div class="week-focus">Loaded step-ups · Long rucks · Elevated strength intensity</div>
+        </div>
+        <div class="week-toggle">+</div>
+      </div>
+      <div class="week-body">
+        <div class="note-box" style="margin:16px 0 20px;"><strong>Phase 3 Principle</strong>The volume peaks here. You will be tired. That's the point — your body needs to adapt to sustained output under fatigue. Keep nutrition and sleep dialed. If you skip workouts here, you'll feel it in September.</div>
+
+        <div class="day-block">
+          <div class="day-label">DAYS 1 & 3 (W9–13)</div>
+          <div class="day-type">Strength</div>
+          <div class="workout-name">Strength A & B — Peak Loading (75–85% EORM)</div>
+          <div class="superset">
+            <div class="superset-label">Day 1 — Superset 1 — 5 Rounds × 6 reps</div>
+            <ul>
+              <li><span class="ex-name">Barbell Back Squat</span><span class="ex-reps">75–85% EORM</span></li>
+              <li><span class="ex-name">Incline Bench Press</span><span class="ex-reps">75–85% EORM</span></li>
+            </ul>
+            <div class="rest-note">Rest 2:00–2:30. These should be challenging sets.</div>
+          </div>
+          <div class="superset">
+            <div class="superset-label">Day 1 — Superset 2 — 4 Rounds</div>
+            <ul>
+              <li><span class="ex-name">Cooler Step-ups (weighted — hold plate or ruck)</span><span class="ex-reps">20 (10/leg)</span></li>
+              <li><span class="ex-name">Barbell Push Press</span><span class="ex-reps">8 reps</span></li>
+            </ul>
+            <div class="rest-note">Rest 1:30</div>
+          </div>
+          <div class="superset">
+            <div class="superset-label">Day 3 — Superset 1 — 5 Rounds × 6 reps</div>
+            <ul>
+              <li><span class="ex-name">Barbell Deadlift</span><span class="ex-reps">75–85% EORM</span></li>
+              <li><span class="ex-name">Weighted Pull-ups</span><span class="ex-reps">6–8 reps</span></li>
+            </ul>
+          </div>
+          <div class="superset">
+            <div class="superset-label">Day 3 — Superset 2 — 4 Rounds</div>
+            <ul>
+              <li><span class="ex-name">Single-Leg RDL (barbell)</span><span class="ex-reps">10/leg</span></li>
+              <li><span class="ex-name">Barbell Bent-Over Row</span><span class="ex-reps">8 reps</span></li>
+            </ul>
+            <div class="rest-note">Rest 1:30</div>
+          </div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 2 (W9–13)</div>
+          <div class="day-type">Conditioning</div>
+          <div class="workout-name">Barbell Complex — Max Rounds (30 min)</div>
+          <div class="note-box">Same as Phase 2 but 30 minutes instead of 25. Intermediate goal: 12–16 rounds. If you're beating that, bump barbell weight.</div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 4 (W9–13)</div>
+          <div class="day-type">Loaded Cardio</div>
+          <div class="workout-name">Hunt Sim — Weighted Bike + Step Circuit</div>
+          <div class="circuit-block">
+            <ul>
+              <li><span class="ex-name">Bike (moderate-high resistance)</span><span class="ex-reps">10 min</span></li>
+              <li><span class="ex-name">Weighted Cooler Step-ups (ruck on)</span><span class="ex-reps">50 reps</span></li>
+              <li><span class="ex-name">Bike</span><span class="ex-reps">10 min</span></li>
+              <li><span class="ex-name">Weighted Cooler Step-ups</span><span class="ex-reps">50 reps</span></li>
+              <li><span class="ex-name">Bike</span><span class="ex-reps">10 min</span></li>
+              <li><span class="ex-name">Barbell Overhead Press (standing)</span><span class="ex-reps">15 reps</span></li>
+            </ul>
+          </div>
+          <div class="note-box">Total: ~45–60 min. Wear your ruck for step-ups to simulate pack weight on unstable terrain. Step-ups on the cooler = your most direct bowhunt prep.</div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 5 (W9–13)</div>
+          <div class="day-type">Ruck — Peak Distance</div>
+          <div class="workout-name">Long Ruck — 8–10 Miles</div>
+          <div class="note-box"><strong>Load:</strong> 50–60 lbs. If you're hunting elk in steep terrain, add elevation gain if possible. Hunt boots always. Weeks 9–11: 8 miles. Weeks 12–13: 10 miles. This is the most important session of the week. Protect it.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="week-phase-header wph-4">PHASE 4 — PEAK & TAPER · WEEKS 14–16</div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-num">W14–16</div>
+        <div>
+          <div class="week-title">Sharpen — Reduce Volume, Keep Intensity</div>
+          <div class="week-focus">-30% volume · Maintain strength · Arrive fresh</div>
+        </div>
+        <div class="week-toggle">+</div>
+      </div>
+      <div class="week-body">
+        <div class="note-box" style="margin:16px 0 20px;"><strong>Taper Philosophy</strong>Most hunters make the mistake of trying to cram in extra fitness the final 2–3 weeks. You can't build fitness in that window — you can only deplete yourself. Cut total volume by 30–40%. Keep every session intense but shorter. Arrive rested and sharp, not ground down.</div>
+
+        <div class="day-block">
+          <div class="day-label">DAYS 1 & 3</div>
+          <div class="day-type">Strength — Reduced Volume</div>
+          <div class="workout-name">Strength A & B — 3 Rounds, Same Weight</div>
+          <div class="superset">
+            <div class="superset-label">3 Rounds × 5 reps (not 5 rounds)</div>
+            <ul>
+              <li><span class="ex-name">Barbell Back Squat (Day 1)</span><span class="ex-reps">80% EORM × 5</span></li>
+              <li><span class="ex-name">Incline Bench (Day 1)</span><span class="ex-reps">75% EORM × 5</span></li>
+              <li><span class="ex-name">Deadlift (Day 3)</span><span class="ex-reps">80% EORM × 5</span></li>
+              <li><span class="ex-name">Pull-ups (Day 3)</span><span class="ex-reps">8 reps</span></li>
+            </ul>
+            <div class="rest-note">Rest 2:00–3:00. Keep the weight — cut the reps and rounds.</div>
+          </div>
+          <div class="superset">
+            <div class="superset-label">Single Accessory Superset — 2 Rounds</div>
+            <ul>
+              <li><span class="ex-name">Weighted Cooler Step-ups</span><span class="ex-reps">20</span></li>
+              <li><span class="ex-name">Hanging Knee Raises</span><span class="ex-reps">15</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 2</div>
+          <div class="day-type">Sharpening Conditioning</div>
+          <div class="workout-name">Barbell Complex — 4 Rounds (Cut from 25–30 min to 15)</div>
+          <div class="circuit-block">
+            <ul>
+              <li><span class="ex-name">Bike all-out sprint</span><span class="ex-reps">30 sec</span></li>
+              <li><span class="ex-name">Barbell Front Squat</span><span class="ex-reps">5</span></li>
+              <li><span class="ex-name">Barbell Push Press</span><span class="ex-reps">5</span></li>
+              <li><span class="ex-name">Barbell Hang Clean</span><span class="ex-reps">5</span></li>
+            </ul>
+          </div>
+          <div class="note-box">4 rounds only. Move fast, stay sharp. Stop before you're smoked.</div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 4</div>
+          <div class="day-type">Active Recovery / Mobility</div>
+          <div class="workout-name">30 Min Easy Bike + Mobility</div>
+          <div class="note-box">Easy spin, zone 2 heart rate. Follow with 20–30 min of mobility work: hip flexors, hamstrings, ankles, shoulders. Your joints will thank you on day 5 of the hunt.</div>
+        </div>
+
+        <div class="day-block">
+          <div class="day-label">DAY 5</div>
+          <div class="day-type">Final Ruck</div>
+          <div class="workout-name">W14: 6-mile Ruck · W15: 4-mile Ruck · W16: 3-mile Ruck</div>
+          <div class="note-box"><strong>Taper the ruck with the weeks.</strong> 50 lbs, hunt boots, easy pace. By Week 16, it should feel almost effortless. That's the goal — you want to step off the trailhead on opening morning feeling like this is just another Tuesday.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- TIPS -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div>
+        <div class="section-title">Hunt-Specific Notes</div>
+        <div class="section-subtitle">What this program is training for</div>
+      </div>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-title">Step-Ups = Your #1 Movement</div>
+        <div class="tip-text">Cooler step-ups under load are the single most sport-specific thing in this program. They simulate continuous uphill climbing with pack weight. Never skip them. Progressively increase load each phase.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-title">The Bike is Your Engine</div>
+        <div class="tip-text">Used right, a stationary bike at max resistance is a brutally effective substitute for the ski erg. Hit the calorie targets. Sprint intervals should leave you unable to speak for 10–15 seconds after each 20-second effort.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-title">Ruck in Hunt Boots Always</div>
+        <div class="tip-text">Every ruck session should be in your actual hunt boots. This isn't optional — you're breaking down tissue, building calluses, and conditioning your feet and ankles for the specific footwear you'll be hunting in.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-title">Posterior Chain is Everything</div>
+        <div class="tip-text">Glutes, hamstrings, lower back. This is what carries you uphill with a pack and lets you draw your bow after 6 miles of vertical. Deadlifts, RDLs, Nordic curls, and hip thrusts should get serious attention every week.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-title">Shoulder Stability for Bowhunting</div>
+        <div class="tip-text">Overhead press, face pulls, and bent-over rows build the rotator cuff and scapular stability you need to draw a 65–70 lb bow smoothly after physical exertion. Don't neglect upper back pulling work.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-title">Don't Add Gear You Don't Have</div>
+        <div class="tip-text">The program is built around exactly what you have. Resist the urge to complicate it with equipment you'd need to buy. A barbell, a pull-up bar, a bike, and a cooler is genuinely all you need to be in exceptional mountain shape.</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  MOUNTAIN READY · Built for Jackson · Adapted from <span>MTNTOUGH Postseason Strength</span><br>
+  Target: September Deer & Elk · Intermediate Level · Home Gym
+</footer>
+
+<script>
+  function toggleWeek(header) {
+    const body = header.nextElementSibling;
+    const toggle = header.querySelector('.week-toggle');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    toggle.classList.toggle('open', !isOpen);
+  }
+</script>
+
+</body>
+</html>
